@@ -60,11 +60,41 @@ def morph_curve(vel, v_knee, m_max=1.0):
     return m_max * np.tanh(np.asarray(vel, dtype=float) / max(v_knee, 1e-6))
 
 
-def attach_morph(events, v_knee=None, m_max=1.0):
+def normalize(x, curve, gamma=1.0):
+    """Map values onto 0..1 relative to the session itself.
+
+    stretch: min -> 0, max -> 1, linear. Differences keep their proportions.
+    rank:    evenly spaced by order. Maximally sensitive: the two closest
+             values end up as far apart as the two most different ones.
+    gamma > 1 pushes values toward 0 (exaggerates the top end); < 1 the bottom.
+    """
+    x = np.asarray(x, dtype=float)
+    if x.size < 2:
+        return np.full_like(x, 0.5)
+    if curve == "rank":
+        r = np.argsort(np.argsort(x, kind="stable"), kind="stable").astype(float)
+        u = r / (x.size - 1)
+    else:
+        span = x.max() - x.min()
+        u = (x - x.min()) / span if span > 0 else np.full_like(x, 0.5)
+    return u ** gamma
+
+
+def attach_morph(events, v_knee=None, m_max=1.0, curve="tanh", gamma=1.0, octaves=3.0):
     vel = np.array([e["peak_open_dps"] for e in events])
     if v_knee is None:
         v_knee = float(np.median(vel))
-    m = morph_curve(vel, v_knee, m_max)
+    if curve == "tanh":
+        m = morph_curve(vel, v_knee, m_max)
+    else:
+        # Exaggerated mode: timbre, pitch and slam all spread across their
+        # full range relative to this session, so small differences are loud.
+        m = m_max * normalize(vel, curve, gamma)
+        ext = normalize([e.get("extent_deg", 70) for e in events], curve, gamma)
+        slam = normalize([e.get("close_decel", 0.5) for e in events], curve, gamma)
+        for e, x, s in zip(events, ext, slam):
+            e["f0"] = 41.2 * 2 ** (octaves * x)      # E1 up `octaves` octaves
+            e["slam_gain"] = 0.1 + 2.4 * s
     for e, mm in zip(events, m):
         e["morph"] = float(mm)
     return v_knee
@@ -72,7 +102,7 @@ def attach_morph(events, v_knee=None, m_max=1.0):
 
 def cmd_map(args):
     events = read_events(args.events)
-    knee = attach_morph(events, args.knee, args.m_max)
+    knee = attach_morph(events, args.knee, args.m_max, args.curve, args.gamma, args.octaves)
     vel = np.array([e["peak_open_dps"] for e in events])
     m = np.array([e["morph"] for e in events])
     print(f"v_knee = {knee:.1f} dps   m_max = {args.m_max}")
@@ -118,6 +148,8 @@ def render_event(e, sr=SR, f0=None):
     t = np.arange(n) / sr
     m = float(e.get("morph", 0.5))
     if f0 is None:
+        f0 = e.get("f0")
+    if f0 is None:
         f0 = 55.0 * 2 ** (np.clip(e.get("extent_deg", 70) / 70.0, 0.5, 2.0) - 1.0)
 
     # fridge pole: compressor hum + broadband rattle
@@ -147,7 +179,10 @@ def render_event(e, sr=SR, f0=None):
     if n > imp_n:
         rng = np.random.default_rng((int(e["t_start"]) + 7) % 2**31)
         burst = rng.standard_normal(imp_n) * np.exp(-np.arange(imp_n) / (0.012 * sr))
-        gain = float(np.clip(e.get("close_decel", 0.5), 0, 4)) * 0.5 * (1 - 0.6 * m)
+        if "slam_gain" in e:
+            gain = e["slam_gain"]
+        else:
+            gain = float(np.clip(e.get("close_decel", 0.5), 0, 4)) * 0.5 * (1 - 0.6 * m)
         x[n - imp_n:] += burst * gain
 
     peak = np.max(np.abs(x)) + 1e-9
@@ -171,7 +206,19 @@ def load_or_render(e, clips, idx, sr=SR):
                     x = np.interp(np.linspace(0, len(x) - 1, k),
                                   np.arange(len(x)), x).astype(np.float32)
                 return x
+    if VOICE == "strings":
+        import strings
+        # stretch/rank set e["f0"] and a session-relative morph; otherwise
+        # strings.py uses its fixed physical scales (see its docstring)
+        rel = "f0" in e
+        return strings.render(e, sr, f0=e.get("f0") if rel else None,
+                              effort=e["morph"] if rel else None,
+                              length_scale=LENGTH_SCALE)
     return render_event(e, sr)
+
+
+VOICE = "placeholder"
+LENGTH_SCALE = 1.0
 
 
 # --------------------------------------------------------------------------
@@ -204,7 +251,7 @@ def day_index(events):
 def cmd_day(args):
     import soundfile as sf
     events = read_events(args.events)
-    attach_morph(events, args.knee, args.m_max)
+    attach_morph(events, args.knee, args.m_max, args.curve, args.gamma, args.octaves)
     day_index(events)
     sel = [e for e in events if e["day"] == args.day]
     if not sel:
@@ -217,10 +264,27 @@ def cmd_day(args):
     print(f"[day {args.day}] wrote {args.out} ({len(y)/SR:.1f} s)")
 
 
+def cmd_timeline(args):
+    """Openings at their real spacing (optionally sped up). For short test
+    sessions, where `day` would squash everything into one instant."""
+    import soundfile as sf
+    events = read_events(args.events)
+    attach_morph(events, args.knee, args.m_max, args.curve, args.gamma, args.octaves)
+    t0 = min(e["t_start"] for e in events) - args.lead
+    span = (max(e["t_start"] for e in events) - t0) / args.speed
+    print(f"[timeline] {len(events)} openings over {span:.0f} s (speed x{args.speed:g})")
+    for e in events:
+        print(f"  {(e['t_start'] - t0) / args.speed:6.1f}s  morph {e['morph']:.2f}  "
+              f"{e.get('peak_open_dps', 0):5.0f} dps  slam {e.get('close_decel', 0):.1f} g")
+    y = place(events, args.clips, lambda e: (e["t_start"] - t0) / args.speed, span)
+    sf.write(args.out, y, SR)
+    print(f"[timeline] wrote {args.out} ({len(y)/SR:.1f} s)")
+
+
 def cmd_week(args):
     import soundfile as sf
     events = read_events(args.events)
-    attach_morph(events, args.knee, args.m_max)
+    attach_morph(events, args.knee, args.m_max, args.curve, args.gamma, args.octaves)
     day0 = day_index(events)
     ndays = max(e["day"] for e in events) + 1
     per = args.length / ndays
@@ -296,7 +360,7 @@ def cmd_rote(args):
 def cmd_stack(args):
     import soundfile as sf
     events = read_events(args.events)
-    attach_morph(events, args.knee, args.m_max)
+    attach_morph(events, args.knee, args.m_max, args.curve, args.gamma, args.octaves)
 
     groups = {"all": events}
     if args.labels:
@@ -356,7 +420,7 @@ def cmd_stack(args):
 
 def cmd_manifest(args):
     events = read_events(args.events)
-    knee = attach_morph(events, args.knee, args.m_max)
+    knee = attach_morph(events, args.knee, args.m_max, args.curve, args.gamma, args.octaves)
     day_index(events)
     with open(args.out, "w") as fh:
         for i, e in enumerate(events):
@@ -402,7 +466,19 @@ def main():
         p.add_argument("--knee", type=float, default=None,
                        help="velocity at the saturation knee (default: median)")
         p.add_argument("--m-max", dest="m_max", type=float, default=1.0)
+        p.add_argument("--curve", default="tanh", choices=["tanh", "stretch", "rank"],
+                       help="tanh = the saturating mapping (default); stretch/rank "
+                            "spread timbre, pitch and slam over the session's own "
+                            "range, so fine differences become large")
+        p.add_argument("--gamma", type=float, default=1.0,
+                       help="stretch/rank only: >1 exaggerates the top, <1 the bottom")
+        p.add_argument("--octaves", type=float, default=3.0,
+                       help="stretch/rank only: pitch range driven by swing extent")
         p.add_argument("--clips", default=None, help="dir of per-opening WAVs")
+        p.add_argument("--voice", default="placeholder", choices=["placeholder", "strings"],
+                       help="strings = bowed-string synth, see strings.py for the mapping")
+        p.add_argument("--length-scale", dest="length_scale", type=float, default=1.0,
+                       help="strings: note length = time door was open x this")
 
     p = sub.add_parser("map"); common(p); p.set_defaults(fn=cmd_map)
 
@@ -410,6 +486,11 @@ def main():
     p.add_argument("--day", type=int, default=0)
     p.add_argument("--length", type=float, default=90.0)
     p.add_argument("-o", "--out", default="day.wav"); p.set_defaults(fn=cmd_day)
+
+    p = sub.add_parser("timeline"); common(p)
+    p.add_argument("--speed", type=float, default=1.0, help="2 = twice as fast")
+    p.add_argument("--lead", type=float, default=1.0, help="silence before first opening, s")
+    p.add_argument("-o", "--out", default="timeline.wav"); p.set_defaults(fn=cmd_timeline)
 
     p = sub.add_parser("week"); common(p)
     p.add_argument("--length", type=float, default=630.0)
@@ -440,6 +521,8 @@ def main():
     p.set_defaults(fn=cmd_manifest)
 
     args = ap.parse_args()
+    global VOICE, LENGTH_SCALE
+    VOICE, LENGTH_SCALE = args.voice, args.length_scale
     args.fn(args)
 
 

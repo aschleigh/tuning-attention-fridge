@@ -2,3 +2,6 @@ fridge/
 __pycache__/
 *.pyc
 .DS_Store
+max/*.ts
+household/
+takes/

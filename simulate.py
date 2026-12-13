@@ -19,6 +19,7 @@ import argparse
 import csv
 import gzip
 import os
+import time
 
 import numpy as np
 
@@ -101,6 +102,7 @@ def main():
 
     plan.sort(key=lambda x: (x[0], x[3]))
     print(f"[sim] {len(plan)} openings over {args.days} days")
+    print("[sim] synthesizing door gestures...", flush=True)
 
     by_hour = {}
     last_end = -np.inf
@@ -120,9 +122,13 @@ def main():
         truth.append(dict(t_start=t_ev, t_end=last_end, person=name,
                           duration=n / fs, reopen=bool(is_reopen), **meta))
 
+    print(f"[sim] {len(truth)} gestures across {len(by_hour)} hours; "
+          f"writing hourly files to {args.out}/ (~1s each)", flush=True)
+    t_write = time.time()
+
     # Write a uniform stream, like a real logger produces. Idle is mostly zeros,
     # which gzip crushes, so the files stay small anyway.
-    for key in sorted(by_hour):
+    for i, key in enumerate(sorted(by_hour), 1):
         hour_start = key * 3600
         n = int(3600 * fs)
         t = hour_start + np.arange(n) / fs
@@ -146,11 +152,19 @@ def main():
                                  0.05 * RNG.standard_normal(n),
                                  0.05 * RNG.standard_normal(n),
                                  gz, zeros, zeros, zeros])
-        path = os.path.join(args.out, f"imu_sim_{key}.csv.gz")
-        with gzip.open(path, "wt", newline="") as fh:
+        path = os.path.join(args.out, f"fridge_{key}.csv.gz")
+        # compresslevel 9 (gzip.open's default) is ~4x slower for ~no size gain
+        with gzip.open(path, "wt", newline="", compresslevel=6) as fh:
             fh.write("t,AX,AY,AZ,GX,GY,GZ,angX,angY,angZ\n")
             np.savetxt(fh, block, fmt="%.3f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.1f,%.1f,%.1f")
 
+        elapsed = time.time() - t_write
+        eta = elapsed / i * (len(by_hour) - i)
+        print(f"[sim]   {i:>3}/{len(by_hour)}  {os.path.basename(path)}  "
+              f"({len(by_hour[key])} gestures)  elapsed {elapsed:5.0f}s  eta {eta:4.0f}s",
+              flush=True)
+
+    print(f"[sim] writing ground truth to {args.truth}", flush=True)
     with open(args.truth, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(truth[0].keys()))
         w.writeheader()

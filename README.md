@@ -19,24 +19,25 @@ run.py ──OSC:45531──▶ logger.py ──▶ data/*.csv.gz
 pip install python-osc numpy pandas soundfile
 ```
 
-## Run it on fake data first
+## The data
 
-No hardware needed. This is worth doing before you mount anything, because it
-tells you whether your thresholds and your metrics work at all.
+`data/` holds a week of fridge-door IMU logs, one gzipped CSV per hour
+(`fridge_<hour>.csv.gz`, 50 Hz), with per-opening labels in `truth.csv`.
+`day/` is a single day in the same format, labelled in `day_truth.csv`;
+`routine/` and `household/` hold the faucet, kettle and fridge logs (see below).
 
 ```bash
-python simulate.py --days 7 --out data/ --truth truth.csv
 python segment.py "data/*.csv.gz" --out events.csv
-python validate.py events.csv truth.csv          # expect ~99% recall
+python validate.py events.csv truth.csv
 python compose.py rote events.csv --labels truth.csv --by person
 python compose.py map  events.csv
 python compose.py day  events.csv --day 0 -o day0.wav
 python compose.py stack events.csv --labels truth.csv -o stack/
 ```
 
-The simulator has four roommates with deliberately dissociated effort and
-consistency: `slammer` is forceful and rote, `quiet` is gentle and rote,
-`erratic` is neither. If your analysis cannot separate those, it is measuring
+The labels name four roommates with dissociated effort and consistency:
+`slammer` is forceful and rote, `quiet` is gentle and rote, `erratic` is
+neither. If your analysis cannot separate those, it is measuring
 force when you wanted habit.
 
 ## Capture
@@ -141,7 +142,7 @@ python compose.py map events.csv
 morph = m_max · tanh(peak_open_dps / v_knee)      v_knee defaults to the median
 ```
 
-Prints how much morph range each velocity quartile receives. On the test data
+Prints how much morph range each velocity quartile receives. On `data/`
 the bottom quartile gets 0.315 of range and the top gets 0.038 — an 8× collapse
 in discrimination. That is the Feldenkrais claim as a transfer function: the
 instrument goes insensitive exactly where the body does. Lower `--knee` until
@@ -225,13 +226,12 @@ is a single event, so expect to undercount.
 # Three objects: faucet, kettle, door
 
 ```bash
-python simulate_routine.py --days 7 --out routine/
 python segment.py "routine/faucet_*.csv.gz" --profile faucet --out ev_faucet.csv
 python segment.py "routine/kettle_*.csv.gz" --profile kettle --out ev_kettle.csv
 python segment.py "routine/fridge_*.csv.gz" --profile door   --out ev_fridge.csv
 python chain.py ev_faucet.csv ev_kettle.csv ev_fridge.csv \
     --names faucet kettle fridge --anchor faucet --collapse \
-    --labels truth_routine.csv --label-time t_faucet
+    --labels routine_truth.csv --label-time t_faucet
 ```
 
 ## Why these two are *easier* than the door

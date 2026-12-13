@@ -81,6 +81,26 @@ def _read_one(p):
             return np.loadtxt(fh, delimiter=",", ndmin=2)
 
 
+def retime(t, gap_s=1.0):
+    """Spread samples evenly between dropouts.
+
+    The IMU samples on a steady clock, but BLE delivers frames in bursts and
+    logger.py stamps *arrival* time, so several frames often share a
+    millisecond and then nothing comes for ~100 ms. Within each unbroken run
+    (no gap over gap_s), replace the stamps with an even grid over the same
+    span. Already-uniform data (e.g. data/) is unchanged.
+    """
+    t = np.asarray(t, dtype=np.float64).copy()
+    if t.size < 3:
+        return t
+    breaks = np.flatnonzero(np.diff(t) > gap_s) + 1
+    for a, b in zip(np.r_[0, breaks], np.r_[breaks, t.size]):
+        if b - a >= 3:
+            period = (t[b - 1] - t[a]) / (b - a - 1)
+            t[a:b] = t[a] + period * np.arange(b - a)
+    return t
+
+
 def load(paths):
     """Load logger CSVs (plain or .gz) into a dict of arrays.
 
@@ -90,7 +110,7 @@ def load(paths):
     chunks = [a for a in (_read_one(p) for p in expand(paths)) if a.size]
     arr = np.vstack(chunks)
     arr = arr[np.argsort(arr[:, 0], kind="stable")]
-    arr = arr[np.diff(arr[:, 0], prepend=-np.inf) > 0]   # drop dup timestamps
+    arr[:, 0] = retime(arr[:, 0])
 
     out = {"t": arr[:, 0]}
     for i, name in enumerate(FIELDS):
@@ -117,11 +137,14 @@ def stream(paths, per_chunk=24, overlap_files=1):
 
 def sample_rate(t):
     """Median rate, robust to the BLE dropouts you will definitely get."""
+    # Samples per second of covered time, not 1/median(dt): BLE delivers
+    # frames in bursts and logger.py stamps arrival time, so the median
+    # spacing is often ~1 ms and badly underestimates or skews the rate.
     dt = np.diff(t)
-    dt = dt[(dt > 0) & (dt < 1.0)]
-    if dt.size == 0:
+    dt = dt[(dt >= 0) & (dt < 1.0)]
+    if dt.size == 0 or dt.sum() <= 0:
         raise ValueError("cannot estimate sample rate")
-    return float(1.0 / np.median(dt))
+    return float(dt.size / dt.sum())
 
 
 def gaps(t, tol=3.0):
@@ -238,20 +261,37 @@ def segment(data, cfg):
     i_start = 0
     t_rest = t[0]
 
+    def close(i_end, clipped):
+        ev = Event(i0=i_start, i1=i_end, t_start=float(t[i_start]),
+                   t_end=float(t[i_end]), clipped=bool(clipped))
+        if ev.t_end - ev.t_start >= cfg.min_event_s:
+            events.append(ev)
+
     for i in range(1, n):
         dt = t[i] - t[i - 1]
+        if dt > 1.0 and state != "CLOSED":
+            # BLE dropout mid-opening: the angle reference is lost. End the
+            # event at the last sample before the gap (flagged) and start
+            # clean, or one bad opening swallows everything after it.
+            close(i - 1, clipped=True)
+            state, angle, quiet_count = "CLOSED", 0.0, 0
+            continue
         if dt <= 0 or dt > 1.0:          # dropout: do not integrate across it
             dt = 0.0
         moving = abs(g[i]) > (cfg.hi_dps if state == "CLOSED" else cfg.lo_dps)
 
         if moving:
             quiet_count = 0
-            angle += g[i] * dt
             if state == "CLOSED":
                 state = "SWING"
                 i_start = i
                 t_rest = t[i]
-        else:
+        if state != "CLOSED":
+            # Integrate everything while open, not just samples above lo_dps:
+            # a real door's last few degrees onto the gasket are a slow creep,
+            # and dropping it leaves the angle stuck open (merging openings).
+            angle += g[i] * dt
+        if not moving:
             quiet_count += 1
             if state != "CLOSED" and quiet_count == quiet_n:
                 state = "DWELL"
@@ -261,15 +301,13 @@ def segment(data, cfg):
             shut = abs(angle) < cfg.close_deg and quiet_count >= quiet_n
             stuck = (t[i] - t_rest) > cfg.force_close_s and quiet_count >= quiet_n
             if shut or stuck:
-                if abs(angle) >= cfg.close_deg:
-                    pass                  # left open / drifted; flagged below
-                ev = Event(i0=i_start, i1=i, t_start=float(t[i_start]),
-                           t_end=float(t[i]), clipped=bool(stuck))
-                if ev.t_end - ev.t_start >= cfg.min_event_s:
-                    events.append(ev)
+                close(i, clipped=stuck)
                 state, angle, quiet_count = "CLOSED", 0.0, 0
 
-    events = [e for e in events if _measure(e, data, cfg)]
+    if state != "CLOSED":                 # data ended mid-opening: keep it, flagged
+        close(n - 1, clipped=True)
+
+    events =[e for e in events if _measure(e, data, cfg)]
     for a, b in zip(events, events[1:]):
         a.reopen = (b.t_start - a.t_end) <= cfg.reopen_s
     return events

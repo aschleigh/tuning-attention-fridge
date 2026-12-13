@@ -1,10 +1,10 @@
-"""Check segment.py against simulate.py's ground truth.
+"""Check segment.py against the labelled openings in truth.csv.
 
     python validate.py events.csv truth.csv
 
-Use this to pick thresholds before the real capture, and to sanity-check that a
-threshold change improved things rather than just changing the count. On real
-data you have no truth file -- that is what the --cut clips are for, listening.
+Use this to pick thresholds, and to sanity-check that a threshold change
+improved things rather than just changing the count. For a capture with no
+labels file, listen to the --cut clips instead.
 """
 
 import argparse

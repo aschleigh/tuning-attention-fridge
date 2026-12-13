@@ -1,0 +1,575 @@
+t_start,time,object,person,activity
+1796042121.6279058,Mon 07:35:21,sink,early,morning: wash/water
+1796042331.8354905,Mon 07:38:51,sink,early,morning: wash/water
+1796042793.141997,Mon 07:46:33,fridge,early,breakfast
+1796042827.0730548,Mon 07:47:07,fridge,early,breakfast
+1796042851.225562,Mon 07:47:31,sink,early,morning: wash/water
+1796043498.674678,Mon 07:58:18,sink,early,breakfast: rinse
+1796045540.540317,Mon 08:32:20,sink,mid1,morning: wash/water
+1796045702.7760386,Mon 08:35:02,kettle,mid1,morning tea/coffee: lift
+1796045706.3934264,Mon 08:35:06,sink,mid1,morning tea/coffee: fill kettle
+1796045717.9223726,Mon 08:35:17,kettle,mid1,morning tea/coffee: set on base
+1796045885.282835,Mon 08:38:05,kettle,mid1,morning tea/coffee: pour
+1796045949.1421309,Mon 08:39:09,fridge,mid1,breakfast: milk/food
+1796045955.2021308,Mon 08:39:15,fridge,mid1,breakfast: milk/food
+1796046115.921753,Mon 08:41:55,sink,mid1,morning: wash/water
+1796046215.8625998,Mon 08:43:35,sink,mid1,breakfast: rinse
+1796046786.7791145,Mon 08:53:06,kettle,mid2,morning tea/coffee: lift
+1796046789.6645622,Mon 08:53:09,sink,mid2,morning tea/coffee: fill kettle
+1796046801.9445658,Mon 08:53:21,kettle,mid2,morning tea/coffee: set on base
+1796046914.7682548,Mon 08:55:14,kettle,mid2,morning tea/coffee: pour
+1796046934.804771,Mon 08:55:34,fridge,mid2,breakfast: milk/food
+1796046993.7039611,Mon 08:56:33,sink,mid2,morning: wash/water
+1796047050.1293664,Mon 08:57:30,fridge,mid2,breakfast: milk/food
+1796047142.995806,Mon 08:59:02,fridge,mid2,breakfast: milk/food
+1796047792.8516786,Mon 09:09:52,sink,mid2,breakfast: rinse
+1796055747.6714463,Mon 11:22:27,sink,late,morning: wash/water
+1796056023.9998078,Mon 11:27:03,fridge,late,late breakfast
+1796056219.295411,Mon 11:30:19,fridge,late,late breakfast
+1796056618.0311193,Mon 11:36:58,fridge,early,drink/snack
+1796058320.1793845,Mon 12:05:20,sink,early,lunch: hands
+1796058339.919695,Mon 12:05:39,fridge,early,lunch
+1796058453.524305,Mon 12:07:33,fridge,early,lunch
+1796058739.6367624,Mon 12:12:19,fridge,early,lunch
+1796059914.1857228,Mon 12:31:54,sink,early,lunch: rinse
+1796061532.7160764,Mon 12:58:52,sink,mid2,water/hands
+1796062491.3780031,Mon 13:14:51,sink,early,water/hands
+1796063211.457675,Mon 13:26:51,sink,late,water/hands
+1796064118.9818852,Mon 13:41:58,fridge,mid1,lunch
+1796064322.825911,Mon 13:45:22,fridge,mid1,lunch
+1796064393.6542225,Mon 13:46:33,sink,mid1,lunch: hands
+1796064742.5433478,Mon 13:52:22,sink,mid1,lunch: rinse
+1796065967.978888,Mon 14:12:47,fridge,mid2,groceries: stocking
+1796066011.304357,Mon 14:13:31,fridge,mid2,groceries: stocking
+1796066072.881517,Mon 14:14:32,fridge,mid2,groceries: stocking
+1796066091.4815168,Mon 14:14:51,fridge,mid2,groceries: stocking
+1796066160.3857071,Mon 14:16:00,fridge,mid2,groceries: stocking
+1796066199.5402834,Mon 14:16:39,fridge,mid2,groceries: stocking
+1796066720.0002906,Mon 14:25:20,sink,early,water/hands
+1796067764.7447987,Mon 14:42:44,sink,early,water/hands
+1796068211.0684638,Mon 14:50:11,fridge,early,drink/snack
+1796071579.0274446,Mon 15:46:19,sink,mid1,water/hands
+1796074340.445434,Mon 16:32:20,fridge,mid2,drink/snack
+1796075658.5402932,Mon 16:54:18,fridge,late,drink/snack
+1796075680.07795,Mon 16:54:40,sink,late,water/hands
+1796078095.7921789,Mon 17:34:55,sink,early,water/hands
+1796078498.0996614,Mon 17:41:38,sink,mid1,water/hands
+1796078511.6011443,Mon 17:41:51,sink,mid1,water/hands
+1796085082.7132177,Mon 19:31:22,fridge,mid1,dinner: cooking
+1796085085.3089306,Mon 19:31:25,sink,mid1,dinner: cooking
+1796085229.5884414,Mon 19:33:49,sink,mid2,dinner: cooking
+1796085346.3419974,Mon 19:35:46,sink,mid1,dinner: cooking
+1796085600.332581,Mon 19:40:00,fridge,mid2,dinner: cooking
+1796085747.1930592,Mon 19:42:27,fridge,mid2,dinner: cooking
+1796085791.906907,Mon 19:43:11,sink,mid2,dinner: cooking
+1796086179.413236,Mon 19:49:39,fridge,mid2,dinner: cooking
+1796086754.559054,Mon 19:59:14,sink,late,water/hands
+1796086868.6735468,Mon 20:01:08,fridge,mid2,dinner: cooking
+1796086922.1604283,Mon 20:02:02,sink,mid1,dinner: cooking
+1796086951.2846794,Mon 20:02:31,sink,mid1,dinner: cooking
+1796087141.385533,Mon 20:05:41,fridge,mid2,dinner: cooking
+1796087555.3332357,Mon 20:12:35,sink,early,water/hands
+1796088924.9264982,Mon 20:35:24,fridge,early,evening
+1796089174.1895165,Mon 20:39:34,sink,mid2,dishes
+1796089295.6271656,Mon 20:41:35,fridge,mid1,leftovers away
+1796089439.152216,Mon 20:43:59,sink,mid1,dishes
+1796089494.4734087,Mon 20:44:54,fridge,mid1,leftovers away
+1796089880.6746712,Mon 20:51:20,sink,mid1,dishes
+1796090017.46871,Mon 20:53:37,sink,mid1,dishes
+1796090305.5388808,Mon 20:58:25,sink,mid2,dishes
+1796090631.71721,Mon 21:03:51,sink,mid2,dishes
+1796091128.7556233,Mon 21:12:08,fridge,early,evening
+1796092380.5179098,Mon 21:33:00,fridge,early,evening
+1796092599.5750778,Mon 21:36:39,sink,early,water/hands
+1796093520.0477195,Mon 21:52:00,sink,mid1,water/hands
+1796093780.302106,Mon 21:56:20,sink,early,water/hands
+1796094315.2153451,Mon 22:05:15,sink,early,water/hands
+1796095330.4323924,Mon 22:22:10,fridge,early,evening
+1796095784.2965903,Mon 22:29:44,kettle,mid1,night tea: lift
+1796095788.4891565,Mon 22:29:48,sink,mid1,night tea: fill kettle
+1796095793.5837312,Mon 22:29:53,kettle,mid1,night tea: set on base
+1796095851.950704,Mon 22:30:51,kettle,mid1,night tea: pour
+1796097236.5819905,Mon 22:53:56,fridge,mid2,evening
+1796097989.6819782,Mon 23:06:29,fridge,late,late-night snack
+1796098116.382941,Mon 23:08:36,sink,mid1,water/hands
+1796128489.8733091,Tue 07:34:49,sink,early,morning: wash/water
+1796128613.6516583,Tue 07:36:53,sink,early,morning: wash/water
+1796128778.488629,Tue 07:39:38,sink,early,morning: wash/water
+1796129636.2647808,Tue 07:53:56,fridge,early,breakfast
+1796130164.5056722,Tue 08:02:44,sink,early,breakfast: rinse
+1796132035.2370925,Tue 08:33:55,sink,mid1,morning: wash/water
+1796132203.049077,Tue 08:36:43,sink,mid1,morning: wash/water
+1796132377.1690748,Tue 08:39:37,kettle,mid1,morning tea/coffee: lift
+1796132380.5803995,Tue 08:39:40,sink,mid1,morning tea/coffee: fill kettle
+1796132392.7093072,Tue 08:39:52,kettle,mid1,morning tea/coffee: set on base
+1796132506.7473934,Tue 08:41:46,kettle,mid1,morning tea/coffee: pour
+1796132567.2979684,Tue 08:42:47,fridge,mid1,breakfast: milk/food
+1796132575.4579685,Tue 08:42:55,fridge,mid1,breakfast: milk/food
+1796132845.445292,Tue 08:47:25,sink,mid1,breakfast: rinse
+1796134088.7541385,Tue 09:08:08,sink,early,water/hands
+1796134525.7238789,Tue 09:15:25,sink,mid2,morning: wash/water
+1796135277.3777409,Tue 09:27:57,kettle,mid2,morning tea/coffee: lift
+1796135280.1774697,Tue 09:28:00,sink,mid2,morning tea/coffee: fill kettle
+1796135289.253289,Tue 09:28:09,kettle,mid2,morning tea/coffee: set on base
+1796135416.184046,Tue 09:30:16,kettle,mid2,morning tea/coffee: pour
+1796135427.6341214,Tue 09:30:27,sink,early,water/hands
+1796135452.5424292,Tue 09:30:52,fridge,mid2,breakfast: milk/food
+1796135528.3840058,Tue 09:32:08,fridge,mid2,breakfast: milk/food
+1796136285.6867392,Tue 09:44:45,sink,mid2,breakfast: rinse
+1796138044.6625216,Tue 10:14:04,sink,mid2,water/hands
+1796139236.3178346,Tue 10:33:56,sink,early,water/hands
+1796139371.0390644,Tue 10:36:11,fridge,early,drink/snack
+1796140133.0319319,Tue 10:48:53,sink,mid2,water/hands
+1796140726.0809536,Tue 10:58:46,sink,late,morning: wash/water
+1796140960.3874035,Tue 11:02:40,sink,late,morning: wash/water
+1796141426.5580695,Tue 11:10:26,fridge,late,late breakfast
+1796143367.179474,Tue 11:42:47,fridge,mid1,drink/snack
+1796144578.0868897,Tue 12:02:58,sink,mid2,water/hands
+1796147358.2894158,Tue 12:49:18,sink,mid1,water/hands
+1796147441.092576,Tue 12:50:41,sink,early,water/hands
+1796149574.757634,Tue 13:26:14,sink,mid2,water/hands
+1796149801.153061,Tue 13:30:01,sink,late,lunch: hands
+1796149995.0051148,Tue 13:33:15,fridge,late,lunch
+1796150031.028313,Tue 13:33:51,fridge,mid2,drink/snack
+1796150138.628544,Tue 13:35:38,fridge,late,lunch
+1796150799.0511637,Tue 13:46:39,sink,late,water/hands
+1796151179.3633394,Tue 13:52:59,fridge,mid2,lunch
+1796151196.881268,Tue 13:53:16,sink,late,lunch: rinse
+1796151219.5672774,Tue 13:53:39,fridge,mid2,lunch
+1796151361.0826433,Tue 13:56:01,sink,mid2,lunch: hands
+1796151598.6552267,Tue 13:59:58,fridge,mid2,lunch
+1796151785.947333,Tue 14:03:05,sink,mid1,water/hands
+1796152051.4337113,Tue 14:07:31,sink,late,water/hands
+1796152624.5975275,Tue 14:17:04,sink,mid2,lunch: rinse
+1796154417.5964394,Tue 14:46:57,fridge,early,drink/snack
+1796158378.7234313,Tue 15:52:58,sink,mid1,water/hands
+1796166613.2705,Tue 18:10:13,fridge,late,groceries: stocking
+1796166654.2064269,Tue 18:10:54,fridge,late,groceries: stocking
+1796166662.5064268,Tue 18:11:02,fridge,late,groceries: stocking
+1796166727.3364744,Tue 18:12:07,fridge,late,groceries: stocking
+1796166778.7045376,Tue 18:12:58,fridge,late,groceries: stocking
+1796166812.5245376,Tue 18:13:32,fridge,late,groceries: stocking
+1796166838.5445375,Tue 18:13:58,fridge,late,groceries: stocking
+1796166861.8677573,Tue 18:14:21,fridge,late,groceries: stocking
+1796169334.4568756,Tue 18:55:34,sink,early,dinner: cooking
+1796169391.4338567,Tue 18:56:31,fridge,early,dinner: cooking
+1796170153.981155,Tue 19:09:13,fridge,early,dinner: cooking
+1796170217.4105299,Tue 19:10:17,fridge,early,dinner: cooking
+1796170326.268979,Tue 19:12:06,sink,early,dinner: cooking
+1796170518.6117933,Tue 19:15:18,sink,early,dinner: cooking
+1796170721.918922,Tue 19:18:41,sink,early,dinner: cooking
+1796170779.054699,Tue 19:19:39,sink,mid2,water/hands
+1796170887.3652058,Tue 19:21:27,sink,early,dinner: cooking
+1796171303.564755,Tue 19:28:23,fridge,early,dinner: cooking
+1796171484.9247742,Tue 19:31:24,fridge,early,dinner: cooking
+1796171600.6937819,Tue 19:33:20,sink,early,dinner: cooking
+1796171631.9229047,Tue 19:33:51,sink,early,dinner: cooking
+1796172366.42705,Tue 19:46:06,fridge,late,drink/snack
+1796175073.420769,Tue 20:31:13,sink,early,dishes
+1796175300.9882832,Tue 20:35:00,fridge,early,leftovers away
+1796175362.6800647,Tue 20:36:02,fridge,early,leftovers away
+1796175399.7024968,Tue 20:36:39,sink,early,dishes
+1796175432.3245704,Tue 20:37:12,sink,early,dishes
+1796175548.1655905,Tue 20:39:08,fridge,late,evening
+1796175734.6741035,Tue 20:42:14,fridge,mid1,evening
+1796176919.4461749,Tue 21:01:59,sink,late,water/hands
+1796177888.9221685,Tue 21:18:08,fridge,mid2,evening
+1796177982.13996,Tue 21:19:42,sink,mid1,water/hands
+1796179533.086531,Tue 21:45:33,fridge,mid2,evening
+1796180170.8647866,Tue 21:56:10,sink,early,water/hands
+1796182825.0158281,Tue 22:40:25,fridge,early,evening
+1796185797.0061765,Tue 23:29:57,fridge,mid1,late-night snack
+1796214742.7031739,Wed 07:32:22,sink,early,morning: wash/water
+1796215138.5462105,Wed 07:38:58,sink,early,morning: wash/water
+1796215179.5111074,Wed 07:39:39,sink,early,morning: wash/water
+1796215910.35465,Wed 07:51:50,fridge,early,breakfast
+1796215993.1446035,Wed 07:53:13,fridge,early,breakfast
+1796216370.9723222,Wed 07:59:30,sink,early,breakfast: rinse
+1796218686.2757301,Wed 08:38:06,sink,mid1,morning: wash/water
+1796219334.4198642,Wed 08:48:54,sink,mid1,morning: wash/water
+1796219432.1611352,Wed 08:50:32,sink,mid2,morning: wash/water
+1796219690.2910633,Wed 08:54:50,kettle,mid1,morning tea/coffee: lift
+1796219694.9522026,Wed 08:54:54,sink,mid1,morning tea/coffee: fill kettle
+1796219709.13508,Wed 08:55:09,kettle,mid1,morning tea/coffee: set on base
+1796219801.6576874,Wed 08:56:41,kettle,mid2,morning tea/coffee: lift
+1796219805.934335,Wed 08:56:45,sink,mid2,morning tea/coffee: fill kettle
+1796219813.4723127,Wed 08:56:53,kettle,mid2,morning tea/coffee: set on base
+1796219850.4145365,Wed 08:57:30,kettle,mid1,morning tea/coffee: pour
+1796219877.372804,Wed 08:57:57,fridge,mid1,breakfast: milk/food
+1796219899.2649643,Wed 08:58:19,kettle,mid2,morning tea/coffee: pour
+1796219956.5678055,Wed 08:59:16,fridge,mid2,breakfast: milk/food
+1796220318.449097,Wed 09:05:18,sink,mid2,breakfast: rinse
+1796220669.897155,Wed 09:11:09,sink,mid1,breakfast: rinse
+1796223119.1659946,Wed 09:51:59,sink,mid2,water/hands
+1796226258.3294396,Wed 10:44:18,sink,early,water/hands
+1796227116.8050077,Wed 10:58:36,sink,late,morning: wash/water
+1796227279.2573466,Wed 11:01:19,sink,mid2,water/hands
+1796227553.854957,Wed 11:05:53,fridge,late,late breakfast
+1796227974.8939931,Wed 11:12:54,sink,mid2,water/hands
+1796230030.8733318,Wed 11:47:10,sink,early,water/hands
+1796230192.7511928,Wed 11:49:52,fridge,early,drink/snack
+1796232466.4041264,Wed 12:27:46,sink,mid1,lunch: hands
+1796232567.4074519,Wed 12:29:27,fridge,mid1,lunch
+1796232688.5591402,Wed 12:31:28,fridge,mid1,lunch
+1796232782.780233,Wed 12:33:02,sink,mid2,water/hands
+1796233471.2316403,Wed 12:44:31,sink,early,water/hands
+1796233631.8371189,Wed 12:47:11,sink,mid1,lunch: rinse
+1796235706.3139105,Wed 13:21:46,sink,mid1,water/hands
+1796238532.1265862,Wed 14:08:52,sink,mid1,water/hands
+1796239270.0773392,Wed 14:21:10,sink,late,water/hands
+1796239464.706582,Wed 14:24:24,fridge,mid2,drink/snack
+1796242384.8192148,Wed 15:13:04,sink,early,water/hands
+1796242662.9036276,Wed 15:17:42,sink,early,water/hands
+1796243250.4893553,Wed 15:27:30,sink,late,water/hands
+1796244657.4220371,Wed 15:50:57,sink,mid2,water/hands
+1796248121.3954496,Wed 16:48:41,fridge,mid2,drink/snack
+1796248321.1009204,Wed 16:52:01,sink,mid2,water/hands
+1796249389.1417844,Wed 17:09:49,sink,mid1,water/hands
+1796249637.6276507,Wed 17:13:57,fridge,early,groceries: stocking
+1796249675.7787752,Wed 17:14:35,fridge,early,groceries: stocking
+1796249702.5587752,Wed 17:15:02,fridge,early,groceries: stocking
+1796249775.9224865,Wed 17:16:15,fridge,early,groceries: stocking
+1796249800.2824864,Wed 17:16:40,fridge,early,groceries: stocking
+1796249816.244127,Wed 17:16:56,fridge,early,groceries: stocking
+1796249849.1203086,Wed 17:17:29,sink,early,water/hands
+1796250435.9770913,Wed 17:27:15,sink,mid1,water/hands
+1796250684.5679407,Wed 17:31:24,fridge,mid1,drink/snack
+1796254769.005143,Wed 18:39:29,fridge,mid2,dinner: cooking
+1796255319.045654,Wed 18:48:39,fridge,mid1,dinner: cooking
+1796255394.3248732,Wed 18:49:54,fridge,mid2,dinner: cooking
+1796255418.7587812,Wed 18:50:18,sink,mid1,dinner: cooking
+1796255472.1705809,Wed 18:51:12,sink,mid2,dinner: cooking
+1796255793.0397952,Wed 18:56:33,sink,mid2,dinner: cooking
+1796255802.9924693,Wed 18:56:42,fridge,mid1,dinner: cooking
+1796255826.038441,Wed 18:57:06,sink,mid1,dinner: cooking
+1796255914.7135215,Wed 18:58:34,sink,mid1,dinner: cooking
+1796256013.9252605,Wed 19:00:13,sink,mid1,dinner: cooking
+1796256917.8126516,Wed 19:15:17,fridge,mid2,dinner: cooking
+1796256954.0984144,Wed 19:15:54,sink,mid2,dinner: cooking
+1796257685.5582068,Wed 19:28:05,sink,late,water/hands
+1796258209.3146589,Wed 19:36:49,sink,late,water/hands
+1796259215.8034759,Wed 19:53:35,sink,mid1,dishes
+1796259316.6234758,Wed 19:55:16,sink,mid2,dishes
+1796259339.0686226,Wed 19:55:39,fridge,mid2,leftovers away
+1796259508.2232656,Wed 19:58:28,sink,mid1,dishes
+1796259691.4206698,Wed 20:01:31,sink,mid1,dishes
+1796259805.565197,Wed 20:03:25,sink,late,water/hands
+1796260254.4884799,Wed 20:10:54,sink,mid1,dishes
+1796263477.6944735,Wed 21:04:37,fridge,early,drink/snack
+1796264140.77131,Wed 21:15:40,fridge,mid1,evening
+1796269256.3121223,Wed 22:40:56,sink,late,water/hands
+1796270574.83004,Wed 23:02:54,fridge,early,evening
+1796270676.1377134,Wed 23:04:36,fridge,late,late-night snack
+1796271049.8271725,Wed 23:10:49,sink,mid1,water/hands
+1796301569.8521852,Thu 07:39:29,sink,early,morning: wash/water
+1796301793.2061243,Thu 07:43:13,sink,early,morning: wash/water
+1796302046.2035522,Thu 07:47:26,fridge,early,breakfast
+1796302097.3825557,Thu 07:48:17,fridge,early,breakfast
+1796302104.761582,Thu 07:48:24,sink,early,morning: wash/water
+1796302179.7418141,Thu 07:49:39,fridge,early,breakfast
+1796302624.3035536,Thu 07:57:04,sink,early,breakfast: rinse
+1796304440.8602998,Thu 08:27:20,sink,mid1,morning: wash/water
+1796304762.2412493,Thu 08:32:42,sink,mid1,morning: wash/water
+1796304782.9472537,Thu 08:33:02,kettle,mid1,morning tea/coffee: lift
+1796304786.755277,Thu 08:33:06,sink,mid1,morning tea/coffee: fill kettle
+1796304798.5222335,Thu 08:33:18,kettle,mid1,morning tea/coffee: set on base
+1796304913.983745,Thu 08:35:13,kettle,mid1,morning tea/coffee: pour
+1796304933.0285563,Thu 08:35:33,fridge,mid1,breakfast: milk/food
+1796305036.347736,Thu 08:37:16,fridge,mid1,breakfast: milk/food
+1796306076.1616185,Thu 08:54:36,sink,mid2,morning: wash/water
+1796306235.032804,Thu 08:57:15,kettle,mid2,morning tea/coffee: lift
+1796306238.3276613,Thu 08:57:18,sink,mid2,morning tea/coffee: fill kettle
+1796306249.9435701,Thu 08:57:29,kettle,mid2,morning tea/coffee: set on base
+1796306362.9260025,Thu 08:59:22,kettle,mid2,morning tea/coffee: pour
+1796306394.1887646,Thu 08:59:54,fridge,mid2,breakfast: milk/food
+1796306460.5900235,Thu 09:01:00,fridge,mid2,breakfast: milk/food
+1796306612.9857473,Thu 09:03:32,fridge,mid2,breakfast: milk/food
+1796307222.8879533,Thu 09:13:42,sink,mid2,breakfast: rinse
+1796309516.177908,Thu 09:51:56,sink,mid1,water/hands
+1796313843.3808827,Thu 11:04:03,fridge,late,late breakfast
+1796313945.979188,Thu 11:05:45,fridge,late,late breakfast
+1796314218.6899402,Thu 11:10:18,fridge,mid2,drink/snack
+1796314308.2306814,Thu 11:11:48,sink,late,morning: wash/water
+1796314662.9207165,Thu 11:17:42,sink,mid2,water/hands
+1796316576.1393292,Thu 11:49:36,fridge,early,drink/snack
+1796317344.384201,Thu 12:02:24,sink,late,lunch: hands
+1796317406.5266988,Thu 12:03:26,fridge,late,lunch
+1796317498.6144178,Thu 12:04:58,fridge,late,lunch
+1796317536.9559126,Thu 12:05:36,fridge,late,lunch
+1796317813.2144992,Thu 12:10:13,sink,mid2,lunch: hands
+1796317857.209533,Thu 12:10:57,fridge,mid2,lunch
+1796317879.3532941,Thu 12:11:19,fridge,mid2,lunch
+1796318475.871406,Thu 12:21:15,sink,late,lunch: rinse
+1796318805.5372515,Thu 12:26:45,sink,mid2,lunch: rinse
+1796320372.9842567,Thu 12:52:52,sink,late,water/hands
+1796322216.9279387,Thu 13:23:36,sink,mid2,water/hands
+1796326634.8734126,Thu 14:37:14,sink,late,water/hands
+1796332194.9206858,Thu 16:09:54,sink,late,water/hands
+1796332265.746798,Thu 16:11:05,kettle,late,afternoon tea: lift
+1796332268.80697,Thu 16:11:08,sink,late,afternoon tea: fill kettle
+1796332278.434758,Thu 16:11:18,kettle,late,afternoon tea: set on base
+1796332375.8058064,Thu 16:12:55,kettle,late,afternoon tea: pour
+1796333332.324302,Thu 16:28:52,fridge,mid1,drink/snack
+1796336564.4246087,Thu 17:22:44,sink,late,water/hands
+1796337873.9475834,Thu 17:44:33,sink,early,water/hands
+1796338778.7996378,Thu 17:59:38,sink,late,water/hands
+1796339333.1902044,Thu 18:08:53,sink,early,water/hands
+1796341777.6282945,Thu 18:49:37,fridge,mid1,drink/snack
+1796345836.2547498,Thu 19:57:16,sink,mid1,water/hands
+1796349707.3248286,Thu 21:01:47,fridge,mid2,evening
+1796350787.267596,Thu 21:19:47,sink,mid1,water/hands
+1796350949.5289292,Thu 21:22:29,fridge,mid2,evening
+1796351227.5807993,Thu 21:27:07,sink,mid2,water/hands
+1796351476.0073366,Thu 21:31:16,fridge,mid2,evening
+1796352966.011305,Thu 21:56:06,sink,mid2,water/hands
+1796354516.0648167,Thu 22:21:56,fridge,mid1,late-night snack
+1796355917.142992,Thu 22:45:17,fridge,late,late-night snack
+1796387520.3534424,Fri 07:32:00,sink,early,morning: wash/water
+1796387665.0472424,Fri 07:34:25,sink,early,morning: wash/water
+1796388436.3094456,Fri 07:47:16,fridge,early,breakfast
+1796389112.3480482,Fri 07:58:32,sink,early,breakfast: rinse
+1796389268.3873305,Fri 08:01:08,sink,early,water/hands
+1796390724.8513918,Fri 08:25:24,sink,mid1,morning: wash/water
+1796390979.0546324,Fri 08:29:39,sink,mid1,morning: wash/water
+1796391417.8260112,Fri 08:36:57,kettle,mid1,morning tea/coffee: lift
+1796391420.1109047,Fri 08:37:00,sink,mid1,morning tea/coffee: fill kettle
+1796391427.029739,Fri 08:37:07,kettle,mid1,morning tea/coffee: set on base
+1796391523.921533,Fri 08:38:43,kettle,mid1,morning tea/coffee: pour
+1796391553.192239,Fri 08:39:13,fridge,mid1,breakfast: milk/food
+1796391574.405545,Fri 08:39:34,sink,mid2,morning: wash/water
+1796391632.9660993,Fri 08:40:32,fridge,mid1,breakfast: milk/food
+1796391694.3016903,Fri 08:41:34,fridge,mid1,breakfast: milk/food
+1796391697.7479029,Fri 08:41:37,sink,mid2,morning: wash/water
+1796392431.9540524,Fri 08:53:51,kettle,mid2,morning tea/coffee: lift
+1796392435.480939,Fri 08:53:55,sink,mid2,morning tea/coffee: fill kettle
+1796392445.9559681,Fri 08:54:05,kettle,mid2,morning tea/coffee: set on base
+1796392567.9425259,Fri 08:56:07,kettle,mid2,morning tea/coffee: pour
+1796392621.1142569,Fri 08:57:01,fridge,mid2,breakfast: milk/food
+1796393036.0027068,Fri 09:03:56,sink,mid2,breakfast: rinse
+1796397065.0480075,Fri 10:11:05,sink,mid1,water/hands
+1796398983.214645,Fri 10:43:03,sink,mid1,water/hands
+1796399293.2953625,Fri 10:48:13,sink,late,morning: wash/water
+1796399560.5433187,Fri 10:52:40,sink,late,morning: wash/water
+1796399631.878324,Fri 10:53:51,fridge,late,late breakfast
+1796400753.4103396,Fri 11:12:33,fridge,mid2,drink/snack
+1796403992.3169336,Fri 12:06:32,fridge,early,drink/snack
+1796404758.2644756,Fri 12:19:18,sink,late,lunch: hands
+1796404849.6966538,Fri 12:20:49,fridge,late,lunch
+1796405085.8439538,Fri 12:24:45,fridge,late,lunch
+1796405596.940533,Fri 12:33:16,sink,late,lunch: rinse
+1796405829.556057,Fri 12:37:09,sink,late,water/hands
+1796406944.0047488,Fri 12:55:44,fridge,mid2,lunch
+1796406990.829283,Fri 12:56:30,fridge,mid2,lunch
+1796407159.8485017,Fri 12:59:19,sink,mid2,lunch: hands
+1796408615.5712106,Fri 13:23:35,sink,mid2,lunch: rinse
+1796408636.1871495,Fri 13:23:56,fridge,late,drink/snack
+1796409155.8292491,Fri 13:32:35,sink,early,water/hands
+1796410292.3449695,Fri 13:51:32,sink,late,water/hands
+1796414788.9488118,Fri 15:06:28,sink,mid2,water/hands
+1796416570.3519442,Fri 15:36:10,sink,late,water/hands
+1796416617.1599398,Fri 15:36:57,fridge,early,drink/snack
+1796418200.8897047,Fri 16:03:20,sink,mid2,water/hands
+1796422107.058608,Fri 17:08:27,fridge,mid2,drink/snack
+1796426010.8921964,Fri 18:13:30,sink,mid2,water/hands
+1796426232.4963043,Fri 18:17:12,sink,late,water/hands
+1796427271.9146798,Fri 18:34:31,fridge,early,drink/snack
+1796427785.1715047,Fri 18:43:05,sink,late,water/hands
+1796427819.7611287,Fri 18:43:39,sink,early,water/hands
+1796428759.9036756,Fri 18:59:19,fridge,mid2,dinner: cooking
+1796428795.2698133,Fri 18:59:55,fridge,mid1,dinner: cooking
+1796429044.3275545,Fri 19:04:04,sink,mid2,dinner: cooking
+1796429311.5022197,Fri 19:08:31,sink,mid1,dinner: cooking
+1796429395.0097322,Fri 19:09:55,fridge,mid1,dinner: cooking
+1796429402.661465,Fri 19:10:02,sink,early,water/hands
+1796429609.9090278,Fri 19:13:29,sink,mid1,dinner: cooking
+1796429882.988581,Fri 19:18:02,fridge,mid2,dinner: cooking
+1796430002.7985733,Fri 19:20:02,fridge,mid2,dinner: cooking
+1796430042.5980413,Fri 19:20:42,sink,mid2,dinner: cooking
+1796430383.7143457,Fri 19:26:23,sink,mid2,dinner: cooking
+1796430431.874358,Fri 19:27:11,fridge,mid2,dinner: cooking
+1796430519.3892744,Fri 19:28:39,fridge,mid2,dinner: cooking
+1796430687.5739713,Fri 19:31:27,sink,mid1,dinner: cooking
+1796434085.5394974,Fri 20:28:05,sink,mid2,dishes
+1796434165.265465,Fri 20:29:25,fridge,mid1,leftovers away
+1796434378.0430362,Fri 20:32:58,sink,mid2,dishes
+1796434497.7905104,Fri 20:34:57,fridge,early,evening
+1796434656.8005555,Fri 20:37:36,sink,mid1,dishes
+1796435405.7914584,Fri 20:50:05,fridge,mid1,drink/snack
+1796436511.1585488,Fri 21:08:31,fridge,mid1,evening
+1796436760.1064951,Fri 21:12:40,fridge,mid2,evening
+1796437283.9512324,Fri 21:21:23,sink,mid2,water/hands
+1796438367.408141,Fri 21:39:27,sink,mid1,water/hands
+1796439399.8177016,Fri 21:56:39,fridge,early,evening
+1796440446.7482665,Fri 22:14:06,sink,mid2,water/hands
+1796442313.126301,Fri 22:45:13,fridge,late,evening
+1796444585.0373044,Fri 23:23:05,sink,late,water/hands
+1796474185.1834445,Sat 07:36:25,sink,early,morning: wash/water
+1796474324.834624,Sat 07:38:44,sink,early,morning: wash/water
+1796474696.5760772,Sat 07:44:56,sink,early,morning: wash/water
+1796475350.499934,Sat 07:55:50,fridge,early,breakfast
+1796475853.528239,Sat 08:04:13,sink,early,breakfast: rinse
+1796480682.8324113,Sat 09:24:42,sink,mid1,morning: wash/water
+1796481206.3582454,Sat 09:33:26,sink,mid1,morning: wash/water
+1796481384.9625475,Sat 09:36:24,kettle,mid1,morning tea/coffee: lift
+1796481389.5937665,Sat 09:36:29,sink,mid1,morning tea/coffee: fill kettle
+1796481401.3263993,Sat 09:36:41,kettle,mid1,morning tea/coffee: set on base
+1796481538.516868,Sat 09:38:58,kettle,mid1,morning tea/coffee: pour
+1796481578.9253018,Sat 09:39:38,fridge,mid1,breakfast: milk/food
+1796481589.5651002,Sat 09:39:49,fridge,mid1,breakfast: milk/food
+1796481621.0913105,Sat 09:40:21,sink,early,water/hands
+1796481989.423707,Sat 09:46:29,sink,mid1,breakfast: rinse
+1796483709.9012895,Sat 10:15:09,sink,mid2,morning: wash/water
+1796483775.1081433,Sat 10:16:15,sink,mid2,morning: wash/water
+1796484335.0785472,Sat 10:25:35,kettle,mid2,morning tea/coffee: lift
+1796484337.7174075,Sat 10:25:37,sink,mid2,morning tea/coffee: fill kettle
+1796484351.0841262,Sat 10:25:51,kettle,mid2,morning tea/coffee: set on base
+1796484512.4066696,Sat 10:28:32,kettle,mid2,morning tea/coffee: pour
+1796484545.3146784,Sat 10:29:05,fridge,mid2,breakfast: milk/food
+1796487230.5117307,Sat 11:13:50,fridge,late,brunch
+1796487321.90564,Sat 11:15:21,fridge,early,brunch
+1796487334.6701667,Sat 11:15:34,sink,late,brunch
+1796487531.7616386,Sat 11:18:51,fridge,mid2,brunch
+1796487601.2089322,Sat 11:20:01,fridge,mid1,brunch
+1796487612.3636084,Sat 11:20:12,sink,late,brunch
+1796487705.560994,Sat 11:21:45,fridge,mid2,brunch
+1796487987.569407,Sat 11:26:27,fridge,mid2,brunch
+1796488498.5731394,Sat 11:34:58,sink,mid2,brunch
+1796488596.6980362,Sat 11:36:36,fridge,mid1,drink/snack
+1796488866.9546726,Sat 11:41:06,sink,early,brunch
+1796489219.8410459,Sat 11:46:59,sink,late,brunch
+1796490447.0829415,Sat 12:07:27,fridge,early,drink/snack
+1796490767.1014442,Sat 12:12:47,sink,mid1,water/hands
+1796492770.9253292,Sat 12:46:10,sink,mid2,lunch: hands
+1796492939.1034353,Sat 12:48:59,fridge,mid2,lunch
+1796493153.8474703,Sat 12:52:33,fridge,mid2,lunch
+1796493698.942981,Sat 13:01:38,sink,mid1,water/hands
+1796493787.342397,Sat 13:03:07,sink,mid2,lunch: rinse
+1796494404.4412932,Sat 13:13:24,sink,late,lunch: hands
+1796494560.3482308,Sat 13:16:00,fridge,late,lunch
+1796494582.9089491,Sat 13:16:22,fridge,late,lunch
+1796495001.494388,Sat 13:23:21,sink,early,lunch: hands
+1796495041.8679006,Sat 13:24:01,fridge,early,lunch
+1796495267.1940732,Sat 13:27:47,fridge,early,lunch
+1796495548.3572552,Sat 13:32:28,sink,late,morning: wash/water
+1796495717.5443752,Sat 13:35:17,sink,late,lunch: rinse
+1796495847.7440867,Sat 13:37:27,sink,early,lunch: rinse
+1796496337.797837,Sat 13:45:37,fridge,late,late breakfast
+1796496473.6607285,Sat 13:47:53,fridge,late,late breakfast
+1796496583.8191862,Sat 13:49:43,fridge,mid1,drink/snack
+1796496829.7919786,Sat 13:53:49,sink,mid1,lunch: hands
+1796497050.98883,Sat 13:57:30,fridge,mid1,lunch
+1796497175.4061568,Sat 13:59:35,fridge,mid1,lunch
+1796498216.788767,Sat 14:16:56,sink,late,water/hands
+1796498314.6233845,Sat 14:18:34,sink,mid1,lunch: rinse
+1796500361.6839464,Sat 14:52:41,sink,late,water/hands
+1796502539.1551564,Sat 15:28:59,sink,mid1,water/hands
+1796502903.9694417,Sat 15:35:03,fridge,early,drink/snack
+1796503202.0832095,Sat 15:40:02,sink,mid1,water/hands
+1796504883.1295362,Sat 16:08:03,sink,mid1,water/hands
+1796505049.748967,Sat 16:10:49,fridge,early,drink/snack
+1796507462.7860444,Sat 16:51:02,fridge,late,drink/snack
+1796507586.5260012,Sat 16:53:06,sink,mid2,water/hands
+1796509646.7215073,Sat 17:27:26,sink,early,water/hands
+1796509734.5409155,Sat 17:28:54,fridge,mid2,drink/snack
+1796510184.724688,Sat 17:36:24,sink,mid1,water/hands
+1796510625.257469,Sat 17:43:45,sink,late,water/hands
+1796512887.084406,Sat 18:21:27,sink,late,water/hands
+1796514755.832375,Sat 18:52:35,fridge,mid1,groceries: stocking
+1796514775.2323751,Sat 18:52:55,fridge,mid1,groceries: stocking
+1796514810.7364476,Sat 18:53:30,fridge,mid1,groceries: stocking
+1796514889.7519906,Sat 18:54:49,fridge,mid1,groceries: stocking
+1796514917.520281,Sat 18:55:17,fridge,mid1,groceries: stocking
+1796514963.5138626,Sat 18:56:03,fridge,mid1,groceries: stocking
+1796515040.4588532,Sat 18:57:20,fridge,mid1,groceries: stocking
+1796515059.159466,Sat 18:57:39,fridge,mid1,groceries: stocking
+1796515868.7594006,Sat 19:11:08,sink,mid1,water/hands
+1796518775.547576,Sat 19:59:35,sink,early,water/hands
+1796520696.2839456,Sat 20:31:36,sink,mid1,water/hands
+1796521435.0811858,Sat 20:43:55,sink,late,water/hands
+1796521573.3470433,Sat 20:46:13,sink,mid2,water/hands
+1796521917.9277787,Sat 20:51:57,sink,early,water/hands
+1796522374.6723564,Sat 20:59:34,sink,mid2,water/hands
+1796522813.7718906,Sat 21:06:53,fridge,mid1,evening
+1796523203.1816378,Sat 21:13:23,fridge,mid1,drink/snack
+1796523299.0243225,Sat 21:14:59,sink,late,water/hands
+1796523453.631663,Sat 21:17:33,fridge,late,drink/snack
+1796524198.531544,Sat 21:29:58,sink,mid1,water/hands
+1796525817.308981,Sat 21:56:57,fridge,late,drink/snack
+1796525889.9729834,Sat 21:58:09,fridge,mid2,drink/snack
+1796526168.4589334,Sat 22:02:48,sink,mid1,water/hands
+1796528413.4240432,Sat 22:40:13,sink,late,water/hands
+1796529433.018212,Sat 22:57:13,fridge,mid1,evening
+1796531082.911571,Sat 23:24:42,fridge,mid1,late-night snack
+1796531201.406029,Sat 23:26:41,fridge,mid2,late-night snack
+1796531225.3336587,Sat 23:27:05,fridge,mid2,late-night snack
+1796533200.0,Sun 00:00:00,fridge,early,"home late, snack"
+1796533451.3914232,Sun 00:04:11,sink,early,"home late, water"
+1796566133.753281,Sun 09:08:53,sink,early,morning: wash/water
+1796566534.2714086,Sun 09:15:34,fridge,early,breakfast
+1796566592.6192746,Sun 09:16:32,sink,early,morning: wash/water
+1796566728.458649,Sun 09:18:48,sink,early,morning: wash/water
+1796567121.2536252,Sun 09:25:21,kettle,mid2,morning tea/coffee: lift
+1796567124.1315572,Sun 09:25:24,sink,mid2,morning tea/coffee: fill kettle
+1796567134.3315573,Sun 09:25:34,sink,early,breakfast: rinse
+1796567135.085336,Sun 09:25:35,kettle,mid2,morning tea/coffee: set on base
+1796567226.4253323,Sun 09:27:06,sink,mid2,morning: wash/water
+1796567271.1781623,Sun 09:27:51,kettle,mid2,morning tea/coffee: pour
+1796567315.1836872,Sun 09:28:35,fridge,mid2,breakfast: milk/food
+1796567342.8648007,Sun 09:29:02,sink,mid2,morning: wash/water
+1796567419.1194139,Sun 09:30:19,fridge,mid2,breakfast: milk/food
+1796567687.9648404,Sun 09:34:47,sink,mid2,breakfast: rinse
+1796569512.3115513,Sun 10:05:12,sink,early,water/hands
+1796570613.0377357,Sun 10:23:33,sink,mid2,water/hands
+1796573898.012464,Sun 11:18:18,fridge,early,brunch
+1796574025.8487198,Sun 11:20:25,fridge,early,brunch
+1796574187.783152,Sun 11:23:07,fridge,early,brunch
+1796574328.3394954,Sun 11:25:28,fridge,late,brunch
+1796574364.1161458,Sun 11:26:04,fridge,mid2,brunch
+1796574404.8828099,Sun 11:26:44,fridge,early,brunch
+1796574490.583022,Sun 11:28:10,fridge,late,brunch
+1796574506.143495,Sun 11:28:26,sink,early,brunch
+1796574696.8159893,Sun 11:31:36,sink,mid2,brunch
+1796574787.2930286,Sun 11:33:07,sink,late,morning: wash/water
+1796574817.166756,Sun 11:33:37,sink,late,brunch
+1796575319.847928,Sun 11:41:59,fridge,mid2,drink/snack
+1796575331.3067842,Sun 11:42:11,sink,late,brunch
+1796575704.451991,Sun 11:48:24,fridge,late,late breakfast
+1796575848.7653816,Sun 11:50:48,fridge,late,late breakfast
+1796575913.6388838,Sun 11:51:53,sink,mid2,brunch
+1796576137.41815,Sun 11:55:37,sink,mid2,brunch
+1796576327.1693113,Sun 11:58:47,fridge,early,drink/snack
+1796576562.3166425,Sun 12:02:42,sink,late,brunch
+1796576622.9591632,Sun 12:03:42,sink,late,brunch
+1796580287.9372327,Sun 13:04:47,sink,mid2,water/hands
+1796580830.6759121,Sun 13:13:50,sink,early,water/hands
+1796581256.4205964,Sun 13:20:56,sink,late,water/hands
+1796581327.9964743,Sun 13:22:07,fridge,mid2,lunch
+1796581423.8708892,Sun 13:23:43,fridge,mid2,lunch
+1796581458.6823363,Sun 13:24:18,sink,mid2,lunch: hands
+1796582789.5963964,Sun 13:46:29,sink,mid2,lunch: rinse
+1796583087.0794911,Sun 13:51:27,fridge,early,lunch
+1796583153.1588209,Sun 13:52:33,sink,early,lunch: hands
+1796583170.645094,Sun 13:52:50,fridge,early,lunch
+1796583312.83938,Sun 13:55:12,fridge,late,lunch
+1796583363.6782343,Sun 13:56:03,sink,late,lunch: hands
+1796583435.4299202,Sun 13:57:15,fridge,late,lunch
+1796584447.6035712,Sun 14:14:07,fridge,late,drink/snack
+1796584534.1002862,Sun 14:15:34,sink,early,lunch: rinse
+1796584627.1529684,Sun 14:17:07,sink,late,lunch: rinse
+1796584966.630042,Sun 14:22:46,sink,late,water/hands
+1796586142.4431138,Sun 14:42:22,sink,early,water/hands
+1796587198.6693559,Sun 14:59:58,sink,mid2,water/hands
+1796593172.4375193,Sun 16:39:32,fridge,mid2,drink/snack
+1796593644.4000223,Sun 16:47:24,sink,early,water/hands
+1796594264.513222,Sun 16:57:44,sink,mid2,water/hands
+1796609817.8124795,Sun 21:16:57,fridge,early,evening
+1796609848.656818,Sun 21:17:28,fridge,mid2,evening
+1796609998.2103913,Sun 21:19:58,sink,early,water/hands
+1796610278.1761303,Sun 21:24:38,fridge,early,drink/snack
+1796612549.3002977,Sun 22:02:29,fridge,mid2,evening
+1796613098.3980186,Sun 22:11:38,fridge,early,evening
+1796614498.3484073,Sun 22:34:58,fridge,mid2,evening
+1796616488.203873,Sun 23:08:08,sink,early,water/hands
+1796617383.0829298,Sun 23:23:03,fridge,late,evening
+1796623339.073396,Mon 01:02:19,fridge,mid2,"home late, snack"
+1796623498.493564,Mon 01:04:58,sink,mid2,"home late, water"

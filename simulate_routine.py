@@ -124,7 +124,7 @@ def write_obj(name, blocks, fs, outdir, drift=0.0):
             Gg[:, 2] += drift * np.sin(2 * np.pi * (t % 2400) / 2400)
         block = np.column_stack([t, Aa, Gg, np.zeros((n, 3))])
         path = os.path.join(outdir, f"{name}_{key}.csv.gz")
-        with gzip.open(path, "wt", newline="") as fh:
+        with gzip.open(path, "wt", newline="", compresslevel=6) as fh:   # 9 is ~4x slower
             fh.write(HDR)
             np.savetxt(fh, block, fmt="%.3f," + ",".join(["%.4f"] * 6) + ",%.1f,%.1f,%.1f")
 
